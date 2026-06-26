@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자습 인원 체크 — 사용자 가이드</title>
+<style>
+:root{
+  --ink:#1b2330;--muted:#5a6675;--line:#e3e8ef;--bg:#f5f7fa;--card:#fff;
+  --accent:#2f5bd0;--accent-bg:#eef4ff;--warn:#b26a00;--warn-bg:#fdf1dd;
+  --ok:#1f8a4c;--ok-bg:#e7f5ec;--danger:#c0392b;--danger-bg:#fdecea;
+  --present:#1f8a4c;--present-bg:#e7f5ec;
+  --out:#b26a00;--out-bg:#fdf1dd;
+  --home:#1862c6;--home-bg:#e6effb;
+  --other:#5b6370;--other-bg:#eef0f3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",Roboto,sans-serif;
+  line-height:1.7;font-size:15px;padding:0 0 80px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header.hero{background:linear-gradient(135deg,#1e3565,#3360b0);color:#fff;padding:36px 18px 28px}
+header.hero .wrap{padding:0}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:-.3px}
+header.hero p{margin:0;opacity:.9;font-size:14px}
+h2{font-size:21px;margin:44px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:8px 0}
+.box{border-left:5px solid var(--accent);background:var(--accent-bg);padding:11px 14px;border-radius:9px;margin:12px 0}
+.box.tip{border-color:var(--ok);background:var(--ok-bg)}
+.box.warn{border-color:var(--warn);background:var(--warn-bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px 18px;margin:12px 0;
+  box-shadow:0 1px 2px rgba(20,30,50,.04),0 6px 18px rgba(20,30,50,.04)}
+.toc{columns:2;column-gap:20px}
+.toc a{display:block;padding:3px 0;text-decoration:none;font-size:14px}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.small{font-size:12.5px;color:var(--muted)}
+.step{display:flex;gap:10px;margin:8px 0;align-items:flex-start}
+.step .n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-top:2px}
+.step .b{flex:1}
+/* ── 화면 모형 공통 ── */
+.mockup{background:#f0f2f5;border-radius:18px;padding:0;overflow:hidden;margin:16px 0;
+  border:1.5px solid #d0d5de;box-shadow:0 4px 20px rgba(20,30,50,.1)}
+.mock-header{background:#fff;border-bottom:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.mock-title{font-size:13px;font-weight:800;color:var(--ink)}
+.mock-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mock-date{display:flex;align-items:center;gap:4px}
+.mock-date input{border:1px solid var(--line);border-radius:7px;padding:5px 7px;font-size:12px;background:#fff;width:130px}
+.mbtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700;cursor:default;white-space:nowrap}
+.mbtn.accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mbtn.green{background:#eef7f0;border-color:#cfe6d6;color:#2f6b47}
+.mbtn.cls{background:#fff;padding:5px 11px}
+.mbtn.cls.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mbtn.view{background:#f0f3f8}
+.mock-body{padding:10px 12px}
+.meal-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.meal-head-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800}
+.meal-nav{display:flex;gap:4px}
+.mnav{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 7px;font-size:11px;font-weight:800;cursor:default}
+.counts-row{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.chip{border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;border:1px solid rgba(0,0,0,.08)}
+.chip.p{background:var(--present-bg);color:var(--present)}
+.chip.o{background:var(--out-bg);color:var(--out)}
+.chip.h{background:var(--home-bg);color:var(--home)}
+.chip.x{background:var(--other-bg);color:var(--other)}
+.seat-grid{display:grid;gap:6px}
+.srow{display:grid;gap:6px}
+.seat{border:1px solid var(--line);border-radius:9px;background:#fff;min-height:52px;padding:12px 4px 6px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;text-align:center}
+.seat .snum{position:absolute;top:4px;right:5px;font-size:9px;color:var(--muted);font-weight:700}
+.seat .sst{position:absolute;top:4px;left:5px;font-size:9px;font-weight:800}
+.seat .sname{font-size:12px;font-weight:800;line-height:1.1}
+.seat.p{background:var(--present-bg);border-color:var(--present)}
+.seat.p .sst{color:var(--present)}
+.seat.o{background:var(--out-bg);border-color:var(--out)}
+.seat.o .sst{color:var(--out)}
+.seat.h{background:var(--home-bg);border-color:var(--home)}
+.seat.h .sst{color:var(--home)}
+.seat.x{background:var(--other-bg);border-color:var(--other)}
+.seat.x .sst{color:var(--other)}
+.seat.empty{border-style:dashed;background:#f8f9fb}
+.teacher-hint{text-align:center;font-size:11px;font-weight:700;color:var(--muted);margin-top:6px;padding:5px 16px;background:#fff;border:1px solid var(--line);border-radius:7px;display:inline-block;margin-left:50%;transform:translateX(-50%)}
+.blk-row{display:flex;gap:6px;margin-bottom:8px}
+.blkbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;cursor:default}
+.blkbtn.active{background:#1b1f24;color:#fff;border-color:#1b1f24}
+/* 바텀시트 모형 */
+.bsheet{background:#fff;border-radius:16px 16px 0 0;padding:14px;border:1px solid var(--line);border-bottom:0;margin-top:8px}
+.bsheet .grab-bar{width:36px;height:4px;background:#d0d5de;border-radius:2px;margin:0 auto 10px}
+.bsheet .bname{font-size:15px;font-weight:800;margin-bottom:2px}
+.bsheet .bsub{font-size:11px;color:var(--muted);margin-bottom:10px}
+.stbtns-row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-bottom:8px}
+.stbtn-m{border:1.5px solid var(--line);border-radius:10px;padding:9px 4px;font-weight:800;font-size:13px;text-align:center;cursor:default}
+.stbtn-m.sel-p{background:var(--present-bg);border-color:var(--present);color:var(--present)}
+.stbtn-m.sel-o{background:var(--out-bg);border-color:var(--out);color:var(--out)}
+.stbtn-m.sel-h{background:var(--home-bg);border-color:var(--home);color:var(--home)}
+.mock-ta{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:12px;
+  color:var(--muted);min-height:42px;margin-bottom:8px;background:#fff}
+.mock-save{width:100%;background:var(--accent);color:#fff;border:0;border-radius:11px;padding:12px;font-weight:800;font-size:14px}
+.applyrest-row{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#2f4763;margin-bottom:10px}
+/* 주석 말풍선 */
+.annotate{position:relative;margin:18px 0}
+.annotate .mock-wrap{position:relative}
+.ann{position:absolute;background:#1b1f24;color:#fff;border-radius:8px;padding:5px 9px;font-size:11.5px;font-weight:700;line-height:1.4;white-space:nowrap;z-index:5}
+.ann::after{content:'';position:absolute;border:5px solid transparent}
+.ann.left{right:calc(100% + 8px);top:50%;transform:translateY(-50%)}
+.ann.left::after{left:100%;top:50%;transform:translateY(-50%);border-left-color:#1b1f24}
+.ann.right{left:calc(100% + 8px);top:50%;transform:translateY(-50%)}
+.ann.right::after{right:100%;top:50%;transform:translateY(-50%);border-right-color:#1b1f24}
+.ann.bottom{top:calc(100% + 8px);left:50%;transform:translateX(-50%)}
+.ann.bottom::after{bottom:100%;left:50%;transform:translateX(-50%);border-bottom-color:#1b1f24}
+.ann.top{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%)}
+.ann.top::after{top:100%;left:50%;transform:translateX(-50%);border-top-color:#1b1f24}
+/* 레이블 화살표 설명 */
+.label-list{margin:12px 0;display:flex;flex-direction:column;gap:6px}
+.label-item{display:flex;gap:10px;align-items:flex-start}
+.label-item .tag{flex:0 0 auto;background:#1b1f24;color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;margin-top:2px}
+.label-item .desc{flex:1;font-size:13.5px}
+/* 상태 배지 */
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;border:1px solid}
+.badge.p{background:var(--present-bg);color:var(--present);border-color:var(--present)}
+.badge.o{background:var(--out-bg);color:var(--out);border-color:var(--out)}
+.badge.h{background:var(--home-bg);color:var(--home);border-color:var(--home)}
+.badge.x{background:var(--other-bg);color:var(--other);border-color:var(--other)}
+/* 편집기 모형 */
+.ecell-grid{display:grid;gap:4px;margin:6px 0}
+.ecell{border:1.5px dashed #d3d8df;border-radius:6px;height:28px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:10px}
+.ecell.on{background:#1b1f24;border-color:#1b1f24}
+.ecell.has{background:var(--present-bg);border-color:var(--present);color:var(--present);font-weight:800;font-size:11px}
+.ecell.src{background:var(--home-bg);border-color:var(--home)}
+/* 명렬 모형 */
+.rlist{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12.5px}
+.rhead{display:grid;grid-template-columns:40px 90px 60px 1fr;background:#f0f3f8;padding:7px 10px;font-weight:700;gap:4px}
+.rrow{display:grid;grid-template-columns:40px 90px 60px 1fr;padding:8px 10px;gap:4px;border-top:1px solid var(--line);cursor:default}
+@media(max-width:560px){.toc{columns:1}}
+@media print{body{background:#fff}.card{box-shadow:none}header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* 화면 모형 번호 오버레이 */
+.ov{position:absolute;width:22px;height:22px;background:#e03030;color:#fff;border-radius:50%;
+  font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 4px rgba(0,0,0,.35);z-index:10;pointer-events:none;line-height:1}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>자습 인원 체크 · 사용자 가이드</h1>
+    <p>화면을 보면서 기능을 익히는 가이드입니다.</p>
+  </div>
+</header>
+<div class="wrap">
+
+<h3>목차</h3>
+<div class="card toc">
+  <a href="#g1">1. 화면 한눈에 보기</a>
+  <a href="#g2">2. 날짜·반 이동</a>
+  <a href="#g3">3. 자리 보기 — 출결 확인</a>
+  <a href="#g4">4. 학생 출결 입력 (개별)</a>
+  <a href="#g5">5. 명렬 보기</a>
+  <a href="#g6">6. 단체 처리</a>
+  <a href="#g7">7. 주말 자습 블록</a>
+  <a href="#g8">8. 급식 정보</a>
+  <a href="#g9">9. 자리 배치 편집</a>
+  <a href="#g10">10. 자리표 PDF 출력</a>
+  <a href="#g11">11. ⋯ 더보기 메뉴</a>
+  <a href="#g12">12. 상태 색상 기준표</a>
+</div>
+
+<!-- ====== 1 ====== -->
+<h2 id="g1">1. 화면 한눈에 보기</h2>
+<p>앱을 열면 이런 화면이 보입니다. 크게 <b>상단 컨트롤</b>과 <b>본문(좌석판/명렬)</b>으로 나뉩니다. 화면 안의 <b>동그란 번호</b>가 아래 설명과 대응됩니다.</p>
+
+<div class="mockup" style="position:relative">
+  <!-- 번호 뱃지 -->
+  <span class="ov" style="top:10px;left:6px">1</span>
+  <span class="ov" style="top:46px;left:6px">2</span>
+  <span class="ov" style="top:46px;right:54px">3</span>
+  <span class="ov" style="top:46px;right:6px">4</span>
+  <span class="ov" style="top:116px;left:6px">5</span>
+  <span class="ov" style="top:148px;left:6px">6</span>
+  <span class="ov" style="bottom:26px;left:50%;transform:translateX(-50%)">7</span>
+
+  <div class="mock-header">
+    <div class="mock-title">자습 인원 체크</div>
+    <div class="mock-row">
+      <div class="mock-date">
+        <button class="mbtn">◀</button>
+        <input type="date" value="2026-06-27" readonly>
+        <button class="mbtn">▶</button>
+      </div>
+      <button class="mbtn cls active">2-1</button>
+      <button class="mbtn cls">2-2</button>
+      <button class="mbtn cls">2-3</button>
+      <button class="mbtn cls">2-4</button>
+      <button class="mbtn cls">2-5</button>
+      <span style="flex:1"></span>
+      <button class="mbtn view">명렬 보기</button>
+      <button class="mbtn">⋯</button>
+    </div>
+  </div>
+  <div class="mock-body">
+    <div class="meal-card">
+      <div class="meal-head-row"><span>오늘 급식 ▾</span><span class="meal-nav"><button class="mnav">◀</button><button class="mnav">↺</button><button class="mnav">▶</button></span></div>
+    </div>
+    <div class="counts-row">
+      <span class="chip p">참석 18</span>
+      <span class="chip o">외출 2</span>
+      <span class="chip h">귀성 3</span>
+      <span class="chip x">기타 0</span>
+    </div>
+    <div class="seat-grid" style="grid-template-columns:1fr;gap:6px">
+      <div class="srow" style="display:grid;grid-template-columns:1fr 20px 1fr 1fr 20px 1fr 1fr;gap:6px">
+        <div class="seat p"><span class="snum">1</span><span class="sst">참석</span><span class="sname">김민준</span></div>
+        <div class="seat empty"></div>
+        <div class="seat o"><span class="snum">3</span><span class="sst">외출</span><span class="sname">이서연</span></div>
+        <div class="seat p"><span class="snum">4</span><span class="sst">참석</span><span class="sname">박도윤</span></div>
+        <div class="seat empty"></div>
+        <div class="seat h"><span class="snum">6</span><span class="sst">귀성</span><span class="sname">최지우</span></div>
+        <div class="seat p"><span class="snum">7</span><span class="sst">참석</span><span class="sname">정하은</span></div>
+      </div>
+      <div class="srow" style="display:grid;grid-template-columns:1fr 20px 1fr 1fr 20px 1fr 1fr;gap:6px">
+        <div class="seat p"><span class="snum">8</span><span class="sst">참석</span><span class="sname">강민서</span></div>
+        <div class="seat empty"></div>
+        <div class="seat p"><span class="snum">9</span><span class="sst">참석</span><span class="sname">윤지호</span></div>
+        <div class="seat x"><span class="snum">10</span><span class="sst">기타</span><span class="sname">송예은</span></div>
+        <div class="seat empty"></div>
+        <div class="seat p"><span class="snum">11</span><span class="sst">참석</span><span class="sname">임현우</span></div>
+        <div class="seat p"><span class="snum">12</span><span class="sst">참석</span><span class="sname">한수아</span></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px"><span class="teacher-hint">교 탁</span></div>
+  </div>
+</div>
+
+<div class="label-list">
+  <div class="label-item"><span class="tag">1</span><span class="desc"><b>앱 제목</b></span></div>
+  <div class="label-item"><span class="tag">2</span><span class="desc"><b>날짜 컨트롤</b> — ◀ 이전날 · 날짜 달력 · 다음날 ▶. 날짜를 바꾸면 그날의 출결과 급식이 함께 바뀝니다.</span></div>
+  <div class="label-item"><span class="tag">3</span><span class="desc"><b>반 버튼</b> — 눌러서 반을 전환합니다. 파란 버튼이 현재 보는 반입니다.</span></div>
+  <div class="label-item"><span class="tag">4</span><span class="desc"><b>명렬 보기 / ⋯ 더보기</b> — 명렬 보기는 화면 형태 전환, ⋯는 단체 처리·자리 편집·시트 열기·이름 크기 메뉴입니다.</span></div>
+  <div class="label-item"><span class="tag">5</span><span class="desc"><b>급식 카드</b> — 오늘 조·중·석식 메뉴. 탭하면 접히고, ◀↺▶로 급식 날짜를 따로 이동할 수 있습니다.</span></div>
+  <div class="label-item"><span class="tag">6</span><span class="desc"><b>인원수 칩</b> — 현재 반의 참석·외출·귀성·기타 인원을 실시간으로 보여줍니다.</span></div>
+  <div class="label-item"><span class="tag">7 (좌석)</span><span class="desc"><b>좌석판</b> — 왼쪽 위 = 상태, 오른쪽 위 = 번호, 가운데 = 이름. 빈 줄/칸은 통로. 교탁이 아래에 있어 선생님 시점과 같습니다.</span></div>
+</div>
+
+<!-- ====== 2 ====== -->
+<h2 id="g2">2. 날짜·반 이동</h2>
+<h3>날짜 바꾸기</h3>
+<div class="mockup">
+  <div class="mock-header">
+    <div class="mock-row">
+      <div class="mock-date">
+        <button class="mbtn" style="background:#f0f3f8">◀</button>
+        <input type="date" value="2026-06-27" readonly>
+        <button class="mbtn" style="background:#f0f3f8">▶</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="label-list">
+  <div class="label-item"><span class="tag">◀ ▶</span><span class="desc">하루씩 이동합니다. 연속으로 눌러도 됩니다.</span></div>
+  <div class="label-item"><span class="tag">달력</span><span class="desc">날짜 칸을 직접 눌러 달력에서 원하는 날을 고릅니다.</span></div>
+</div>
+<div class="box tip">날짜를 바꾸면 <b>그날의 출결 기록·급식·블록(주말)이 함께</b> 바뀝니다. 과거 날짜로 이동해 기록을 수정하거나 확인할 수 있습니다.</div>
+
+<h3>반 바꾸기</h3>
+<div class="mockup">
+  <div class="mock-header">
+    <div class="mock-row">
+      <button class="mbtn cls">2-1</button>
+      <button class="mbtn cls active">2-2</button>
+      <button class="mbtn cls">2-3</button>
+      <button class="mbtn cls">2-4</button>
+      <button class="mbtn cls">2-5</button>
+    </div>
+  </div>
+</div>
+<p>반 버튼을 누르면 해당 반의 좌석/명렬로 즉시 전환됩니다. 미리 불러와 두기 때문에 거의 즉시 바뀝니다.</p>
+
+<!-- ====== 3 ====== -->
+<h2 id="g3">3. 자리 보기 — 출결 확인</h2>
+<p>기본 화면입니다. 좌석마다 <b>상태가 색으로 표시</b>되어 있어, 교탁에서 봤을 때와 같은 방향으로 누가 어느 자리에 있는지 한눈에 알 수 있습니다.</p>
+
+<div class="mockup">
+  <div class="mock-body">
+    <div class="counts-row">
+      <span class="chip p">참석 18</span>
+      <span class="chip o">외출 2</span>
+      <span class="chip h">귀성 3</span>
+      <span class="chip x">기타 0</span>
+    </div>
+    <div class="srow" style="display:grid;grid-template-columns:1fr 20px 1fr 1fr 20px 1fr 1fr;gap:6px;margin-bottom:6px">
+      <div class="seat p"><span class="snum">1</span><span class="sst">참석</span><span class="sname">김민준</span></div>
+      <div class="seat empty"></div>
+      <div class="seat o"><span class="snum">3</span><span class="sst">외출</span><span class="sname">이서연</span></div>
+      <div class="seat p"><span class="snum">4</span><span class="sst">참석</span><span class="sname">박도윤</span></div>
+      <div class="seat empty"></div>
+      <div class="seat h"><span class="snum">6</span><span class="sst">귀성</span><span class="sname">최지우</span></div>
+      <div class="seat p"><span class="snum">7</span><span class="sst">참석</span><span class="sname">정하은</span></div>
+    </div>
+    <div style="text-align:center"><span class="teacher-hint">교 탁</span></div>
+  </div>
+</div>
+
+<div class="label-list">
+  <div class="label-item"><span class="tag">좌측 위</span><span class="desc">현재 <b>출결 상태</b> (참석·외출·귀성·기타)</span></div>
+  <div class="label-item"><span class="tag">우측 위</span><span class="desc">학생 <b>번호</b></span></div>
+  <div class="label-item"><span class="tag">가운데</span><span class="desc">학생 <b>이름</b> (이름 크기는 ⋯ 메뉴의 A−/A＋로 조절)</span></div>
+  <div class="label-item"><span class="tag">빈 세로줄</span><span class="desc"><b>통로</b> (자리가 없는 구역)</span></div>
+  <div class="label-item"><span class="tag">교 탁</span><span class="desc">선생님 위치. 좌석 방향이 실제 교실과 동일합니다.</span></div>
+</div>
+<div class="box tip"><b>특이사항 점(●)</b> — 비고를 입력한 학생의 자리에 작은 점이 표시됩니다. 눌러서 내용을 확인할 수 있습니다.</div>
+
+<!-- ====== 4 ====== -->
+<h2 id="g4">4. 학생 출결 입력 (개별)</h2>
+<p>좌석이나 명렬의 학생 행을 <b>탭(터치/클릭)</b>하면 입력창이 아래에서 올라옵니다.</p>
+
+<div class="mockup">
+  <div class="mock-body" style="padding-bottom:0">
+    <div class="bsheet">
+      <div class="grab-bar"></div>
+      <div class="bname">이서연</div>
+      <div class="bsub">2-1반 · 3번 · 2026-06-27</div>
+      <div class="stbtns-row">
+        <div class="stbtn-m">참석</div>
+        <div class="stbtn-m sel-o">외출</div>
+        <div class="stbtn-m">귀성</div>
+        <div class="stbtn-m">기타</div>
+      </div>
+      <textarea class="mock-ta" readonly>보건실 방문</textarea>
+      <div style="background:var(--out-bg);border:1px solid var(--out);border-radius:9px;padding:9px 12px;font-size:12.5px;font-weight:700;color:var(--out);margin-bottom:8px">📞 외출 연락처: 010-1234-5678</div>
+      <button class="mock-save">저장</button>
+    </div>
+  </div>
+</div>
+
+<div class="label-list">
+  <div class="label-item"><span class="tag">이름/정보</span><span class="desc">학생 이름, 반·번호·날짜(주말이면 블록도 표시)</span></div>
+  <div class="label-item"><span class="tag">상태 버튼</span><span class="desc"><b>참석·외출·귀성·기타</b> 중 하나를 선택합니다. 선택된 것이 색으로 강조됩니다.</span></div>
+  <div class="label-item"><span class="tag">특이사항</span><span class="desc">보건실, 면담, 병원 등 메모를 남깁니다. 비워도 됩니다.</span></div>
+  <div class="label-item"><span class="tag">연락처</span><span class="desc">외출 또는 귀성 선택 시 해당 연락처가 나타납니다. 눌러서 바로 전화할 수 있습니다.</span></div>
+  <div class="label-item"><span class="tag">저장</span><span class="desc">탭하면 즉시 저장되고, 화면의 해당 좌석 색이 바로 바뀝니다.</span></div>
+</div>
+<div class="box warn"><b>주말 한정</b> — 주말이면 입력창 하단에 <b>"이후 블록에도 함께 적용"</b> 체크박스가 나타납니다. 예를 들어 토 오후에 외출 처리할 때 체크하면 토 야간까지 자동으로 같은 상태가 됩니다. 병원 등 장시간 부재에 유용합니다.</div>
+<div class="mockup" style="margin-top:8px">
+  <div class="mock-body" style="padding-bottom:0">
+    <div class="bsheet">
+      <div class="applyrest-row"><input type="checkbox" checked disabled> 이후 블록에도 함께 적용 <span class="small">(토 야간까지 적용됨)</span></div>
+      <button class="mock-save">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 5 ====== -->
+<h2 id="g5">5. 명렬 보기</h2>
+<p>"명렬 보기" 버튼을 누르면 좌석 대신 <b>번호·이름·상태·비고 순서의 목록</b>으로 바뀝니다. 번호 순 정렬이라 명단 파악이 쉽습니다.</p>
+
+<div class="mockup">
+  <div class="mock-body">
+    <div class="rlist">
+      <div class="rhead"><span>번호</span><span>이름</span><span>상태</span><span>비고</span></div>
+      <div class="rrow"><span>1</span><span>김민준</span><span><span class="badge p">참석</span></span><span></span></div>
+      <div class="rrow"><span>3</span><span>이서연</span><span><span class="badge o">외출</span></span><span>보건실</span></div>
+      <div class="rrow"><span>4</span><span>박도윤</span><span><span class="badge p">참석</span></span><span></span></div>
+      <div class="rrow"><span>6</span><span>최지우</span><span><span class="badge h">귀성</span></span><span></span></div>
+      <div class="rrow"><span>10</span><span>송예은</span><span><span class="badge x">기타</span></span><span>면담</span></div>
+    </div>
+  </div>
+</div>
+
+<p>행을 탭하면 좌석 보기와 동일하게 <b>개별 입력창</b>이 열립니다. "자리 보기" 버튼을 눌러 다시 좌석 화면으로 돌아올 수 있습니다.</p>
+
+<!-- ====== 6 ====== -->
+<h2 id="g6">6. 단체 처리</h2>
+<p>귀성·외출 등 여러 학생을 <b>한 번에</b> 같은 상태로 처리할 때 씁니다. <b>⋯ 더보기 → 단체 처리</b>를 누르면 창이 열립니다.</p>
+
+<div class="mockup">
+  <div class="mock-body" style="padding-bottom:0">
+    <div class="bsheet">
+      <div class="grab-bar"></div>
+      <div class="bname">단체 처리</div>
+      <div class="bsub">기준일 2026-06-27</div>
+      <div style="font-size:11px;font-weight:700;color:var(--muted);margin:6px 0 4px">날짜</div>
+      <input type="date" value="2026-06-27" readonly style="width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;margin-bottom:8px">
+      <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px">학급 선택</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px">
+        <button class="mbtn cls active">2-1</button><button class="mbtn cls">2-2</button><button class="mbtn cls">2-3</button>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px">상태</div>
+      <div class="stbtns-row" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:8px">
+        <div class="stbtn-m">기타</div><div class="stbtn-m sel-o">외출</div><div class="stbtn-m">귀성</div>
+      </div>
+      <div style="background:var(--accent-bg);border:1px solid #c5d7f7;border-radius:8px;padding:7px 10px;font-size:12px;margin-bottom:8px">
+        <b>선택된 학생 3명</b> · <span class="badge p" style="font-size:11px">3번 이서연</span> <span class="badge p" style="font-size:11px">7번 정하은</span> <span class="badge p" style="font-size:11px">11번 임현우</span>
+      </div>
+      <button class="mock-save">선택 학생 저장</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="step"><div class="n">1</div><div class="b"><b>날짜</b>를 확인합니다. (기본값은 현재 보는 날짜)</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>학급 버튼</b>을 눌러 반을 선택하면 그 반 학생 목록이 나타납니다. 여러 반을 연속으로 눌러 누적 선택할 수 있습니다.</div></div>
+  <div class="step"><div class="n">3</div><div class="b">학생을 체크합니다. <b>전체 선택</b> 버튼으로 한 번에 고를 수도 있습니다.</div></div>
+  <div class="step"><div class="n">4</div><div class="b">위쪽 <b>상태</b>(기타·외출·귀성)를 선택합니다.</div></div>
+  <div class="step"><div class="n">5</div><div class="b"><b>선택 학생 저장</b>을 누르면 한 번에 처리됩니다.</div></div>
+</div>
+<div class="box tip">주말에는 날짜 아래 <b>블록 선택</b>과 "이후 블록에도 적용" 체크박스가 나타납니다. 토요일 귀성 학생 10명을 한 번에 처리할 때 특히 유용합니다.</div>
+
+<!-- ====== 7 ====== -->
+<h2 id="g7">7. 주말 자습 블록</h2>
+<p>주말에는 자습 시간대(블록)가 여러 개라 블록마다 출결이 따로 기록됩니다. <b>현재 시각에 맞는 블록이 자동으로 선택</b>되고, 버튼으로 바꿀 수 있습니다.</p>
+
+<div class="mockup">
+  <div class="mock-body">
+    <div class="blk-row">
+      <button class="blkbtn">토 오전</button>
+      <button class="blkbtn active">토 오후</button>
+      <button class="blkbtn">토 야간</button>
+    </div>
+    <div class="counts-row">
+      <span class="chip p">참석 15</span>
+      <span class="chip h">귀성 5</span>
+    </div>
+  </div>
+</div>
+
+<table style="font-size:13.5px;margin:12px 0">
+<tr><th>요일</th><th>블록</th><th>자습 시간</th><th>귀성 기본 처리</th></tr>
+<tr><td rowspan="3">토요일</td><td>토 오전</td><td>09:00 ~ 12:30</td><td>전원 참석</td></tr>
+<tr><td>토 오후</td><td>14:00 ~ 17:30</td><td>귀성 학생 자동 귀성</td></tr>
+<tr><td>토 야간</td><td>19:00 ~ 24:30</td><td>귀성 학생 자동 귀성</td></tr>
+<tr><td rowspan="2">일요일</td><td>일 오후</td><td>14:00 ~ 17:30</td><td>귀성 학생 자동 귀성</td></tr>
+<tr><td>일 야간</td><td>19:00 ~ 24:30</td><td>전원 참석</td></tr>
+</table>
+<div class="box"><b>귀성 학생 자동 처리</b> — 명렬에서 "토요귀성"으로 체크된 학생은 토 오후·토 야간·일 오후에 <span class="badge h">귀성</span>으로 자동 표시됩니다. 학생이 복귀하면 그 좌석을 눌러 <span class="badge p">참석</span>으로 바꿔 주면 됩니다.</div>
+<div class="box warn"><b>변칙 외출</b> — 외출 시간이 아닌데 병원 등으로 빠지는 학생은 그 블록에서 개별 또는 단체 처리로 상태를 바꾸면 됩니다. "이후 블록 적용"을 켜면 여러 블록을 한 번에 처리합니다.</div>
+
+<!-- ====== 8 ====== -->
+<h2 id="g8">8. 급식 정보</h2>
+<p>화면 상단의 급식 카드에서 그날의 조·중·석식 메뉴를 확인할 수 있습니다.</p>
+
+<div class="mockup">
+  <div class="mock-body">
+    <div class="meal-card">
+      <div class="meal-head-row" style="margin-bottom:8px">
+        <span>오늘 급식 ▾</span>
+        <span class="meal-nav"><button class="mnav">◀</button><button class="mnav">↺</button><button class="mnav">▶</button></span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:11.5px">
+        <div style="border:1px solid #b5d5f5;border-radius:7px;padding:6px 8px"><div style="font-weight:800;color:#1862c6;margin-bottom:3px">조식</div>미역국<br>흰쌀밥<br>김치</div>
+        <div style="border:1px solid #b5d5c5;border-radius:7px;padding:6px 8px"><div style="font-weight:800;color:#1f8a4c;margin-bottom:3px">중식</div>돈까스<br>우동<br>샐러드</div>
+        <div style="border:1px solid #d5b585;border-radius:7px;padding:6px 8px"><div style="font-weight:800;color:#8a5f1f;margin-bottom:3px">석식</div>된장찌개<br>잡채<br>흰쌀밥</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="label-list">
+  <div class="label-item"><span class="tag">제목 탭</span><span class="desc">급식 카드 제목을 탭하면 메뉴가 접히고/펼쳐집니다.</span></div>
+  <div class="label-item"><span class="tag">◀ ▶</span><span class="desc"><b>급식만</b> 다른 날짜로 이동합니다. 출결 화면은 그대로입니다. 다음 날 급식을 미리 확인할 때 유용합니다.</span></div>
+  <div class="label-item"><span class="tag">↺</span><span class="desc">현재 출결 기준 날짜의 급식으로 되돌아갑니다.</span></div>
+</div>
+
+<!-- ====== 9 ====== -->
+<h2 id="g9">9. 자리 배치 편집</h2>
+<p><b>⋯ 더보기 → 자리 배치 편집</b>으로 열립니다. 두 단계로 나뉩니다.</p>
+
+<h3>① 배치 선택 — 어디에 자리를 놓을지</h3>
+<div class="mockup">
+  <div class="mock-body" style="padding-bottom:0">
+    <div class="bsheet">
+      <div class="grab-bar"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <div class="bname">자리 배치 편집</div>
+        <button class="mbtn green" style="font-size:12px;padding:5px 9px">자리표 PDF</button>
+      </div>
+      <div class="bsub">2-1반 자리 배치</div>
+      <div style="display:flex;gap:6px;margin:8px 0">
+        <button class="mbtn accent" style="flex:1">① 배치 선택</button>
+        <button class="mbtn" style="flex:1">② 학생 지정</button>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px">
+        <button class="mbtn" style="font-size:11px">5×5</button>
+        <button class="mbtn" style="font-size:11px">6×4 (한 줄 3명)</button>
+        <button class="mbtn" style="font-size:11px">전체 지우기</button>
+      </div>
+      <div class="ecell-grid" style="grid-template-columns:repeat(10,1fr)">
+        <div class="ecell on"></div><div class="ecell on"></div><div class="ecell"></div><div class="ecell on"></div><div class="ecell on"></div><div class="ecell"></div><div class="ecell on"></div><div class="ecell on"></div><div class="ecell"></div><div class="ecell"></div>
+        <div class="ecell on"></div><div class="ecell on"></div><div class="ecell"></div><div class="ecell on"></div><div class="ecell on"></div><div class="ecell"></div><div class="ecell on"></div><div class="ecell on"></div><div class="ecell"></div><div class="ecell"></div>
+        <div class="ecell on"></div><div class="ecell on"></div><div class="ecell"></div><div class="ecell on"></div><div class="ecell on"></div><div class="ecell"></div><div class="ecell on"></div><div class="ecell on"></div><div class="ecell"></div><div class="ecell"></div>
+        <div class="ecell"></div><div class="ecell"></div><div class="ecell"></div><div class="ecell"></div><div class="ecell"></div><div class="ecell"></div><div class="ecell"></div><div class="ecell"></div><div class="ecell"></div><div class="ecell"></div>
+      </div>
+      <div style="text-align:center;margin:6px 0"><span class="teacher-hint">교 탁</span></div>
+    </div>
+  </div>
+</div>
+<div class="label-list">
+  <div class="label-item"><span class="tag">칸 탭</span><span class="desc">검정 칸 = 자리 있음, 빈 칸 = 통로. 탭하면 켜짐/꺼짐이 토글됩니다.</span></div>
+  <div class="label-item"><span class="tag">5×5</span><span class="desc">5명씩 5줄, 열 사이 통로가 있는 표준 배치를 한 번에 만듭니다.</span></div>
+  <div class="label-item"><span class="tag">6×4 (한 줄 3명)</span><span class="desc">2열씩 3분단, 4줄 배치. 한 줄에 3명이 앉는 구조입니다.</span></div>
+  <div class="label-item"><span class="tag">전체 지우기</span><span class="desc">모든 칸을 초기화합니다.</span></div>
+</div>
+
+<h3>② 학생 지정 — 누가 어느 자리에</h3>
+<div class="mockup">
+  <div class="mock-body" style="padding-bottom:0">
+    <div class="bsheet">
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <button class="mbtn" style="flex:1">① 배치 선택</button>
+        <button class="mbtn accent" style="flex:1">② 학생 지정</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+        <button class="mbtn" style="font-size:11px">이동 모드</button>
+        <button class="mbtn" style="font-size:11px">학생 전체 비우기</button>
+      </div>
+      <div class="ecell-grid" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="ecell has">김민준</div>
+        <div class="ecell has">이서연</div>
+        <div class="ecell" style="border:1px solid var(--line);border-radius:6px;height:28px;background:#fff;display:flex;align-items:center;justify-content:center">
+          <select style="font-size:10px;border:0;width:90%;background:none">
+            <option>— 선택 —</option>
+          </select>
+        </div>
+        <div class="ecell has">박도윤</div>
+        <div class="ecell src"></div>
+        <div class="ecell has">최지우</div>
+      </div>
+      <div style="text-align:center;margin:6px 0"><span class="teacher-hint">교 탁</span></div>
+      <button class="mock-save">배치 저장</button>
+    </div>
+  </div>
+</div>
+<div class="label-list">
+  <div class="label-item"><span class="tag">드롭다운</span><span class="desc">각 칸에서 학생을 고릅니다. 이미 다른 자리에 배정된 학생은 목록에 나타나지 않습니다. 숫자를 연속으로 눌러 빠르게 입력할 수 있습니다(예: 1→2를 빠르게 누르면 12번 선택).</span></div>
+  <div class="label-item"><span class="tag">✕ 버튼</span><span class="desc">각 칸 우상단의 작은 ✕를 누르면 그 자리의 학생만 제거합니다.</span></div>
+  <div class="label-item"><span class="tag">이동 모드</span><span class="desc">켜면 칸이 이름표로 바뀝니다. <b>두 칸을 연속으로 탭</b>하면 두 학생이 서로 자리를 바꿉니다. 빈 자리로 탭하면 이동입니다. 같은 칸을 다시 탭하면 취소.</span></div>
+  <div class="label-item"><span class="tag">학생 전체 비우기</span><span class="desc">자리 배치(켜진 칸)는 그대로 두고 배정된 학생만 모두 초기화합니다.</span></div>
+  <div class="label-item"><span class="tag">배치 저장</span><span class="desc">저장하면 자리 보기 화면에 즉시 반영됩니다.</span></div>
+</div>
+<div class="box tip">자리 배치 편집 창 우상단의 <b>자리표 PDF</b> 버튼을 누르면, 현재 편집 중인 배치를 저장 전이라도 바로 인쇄할 수 있습니다.</div>
+
+<!-- ====== 10 ====== -->
+<h2 id="g10">10. 자리표 PDF 출력</h2>
+<p>자리 배치 편집 창 우상단의 <b>"자리표 PDF"</b> 버튼을 누르면 브라우저 인쇄창이 열립니다.</p>
+<div class="card">
+  <div class="step"><div class="n">1</div><div class="b">자리 배치 편집 창을 엽니다. (배치 저장이 안 된 상태라도 현재 편집 내용을 그대로 인쇄합니다.)</div></div>
+  <div class="step"><div class="n">2</div><div class="b">우상단 <b>자리표 PDF</b> 버튼을 탭합니다.</div></div>
+  <div class="step"><div class="n">3</div><div class="b">브라우저 인쇄 창에서 <b>대상 → "PDF로 저장"</b>을 선택합니다.</div></div>
+  <div class="step"><div class="n">4</div><div class="b">저장하면 A4 가로 방향 자리표 PDF가 생성됩니다.</div></div>
+</div>
+<div class="box tip">자리표는 교탁이 아래에 오는 방향으로, 이름만 깔끔하게 나옵니다. 통로는 여백으로 표현됩니다. 브라우저 인쇄 배율을 "맞춤"으로 설정하면 1페이지에 들어옵니다.</div>
+
+<!-- ====== 11 ====== -->
+<h2 id="g11">11. ⋯ 더보기 메뉴</h2>
+<p>모바일에서는 헤더 오른쪽의 ⋯ 버튼을 누르면 메뉴가 나타납니다. 데스크톱에서는 이 항목들이 헤더에 바로 표시됩니다.</p>
+
+<div class="mockup">
+  <div class="mock-body" style="padding:12px 12px 8px">
+    <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;min-width:200px;display:inline-block">
+      <div class="mbtn" style="display:block;width:100%;text-align:left;border:0;background:none;padding:11px 12px;font-size:14px;font-weight:600;border-radius:8px">단체 처리</div>
+      <div class="mbtn" style="display:block;width:100%;text-align:left;border:0;background:none;padding:11px 12px;font-size:14px;font-weight:600;border-radius:8px">자리 배치 편집</div>
+      <div class="mbtn" style="display:block;width:100%;text-align:left;border:0;background:none;padding:11px 12px;font-size:14px;font-weight:600;border-radius:8px">📄 원본 시트 열기</div>
+      <div style="border-top:1px solid var(--line);padding:9px 12px;display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:700;color:var(--muted)">
+        <span>이름 크기</span>
+        <span style="display:flex;gap:6px"><button class="mbtn" style="padding:4px 8px">A−</button><button class="mbtn" style="padding:4px 8px">A＋</button></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="label-list">
+  <div class="label-item"><span class="tag">단체 처리</span><span class="desc">여러 학생을 한 번에 같은 상태로 처리합니다. (6장 참고)</span></div>
+  <div class="label-item"><span class="tag">자리 배치 편집</span><span class="desc">좌석 위치와 학생 배정을 설정합니다. (9장 참고)</span></div>
+  <div class="label-item"><span class="tag">📄 원본 시트 열기</span><span class="desc">연결된 구글 스프레드시트를 새 탭으로 엽니다. 명단 수정·출결 기록 확인에 사용합니다.</span></div>
+  <div class="label-item"><span class="tag">이름 크기 A−/A＋</span><span class="desc">좌석에 표시되는 이름 글씨 크기를 조절합니다. 설정이 저장되어 다음에 앱을 열어도 유지됩니다.</span></div>
+</div>
+
+<!-- ====== 12 ====== -->
+<h2 id="g12">12. 상태 색상 기준표</h2>
+<table style="font-size:14px">
+<tr><th>색상</th><th>상태</th><th>뜻</th><th>자동 적용 조건</th></tr>
+<tr><td><span class="badge p">참석</span></td><td>참석</td><td>자리에 있음</td><td>기본값 (별도 기록 없을 때)</td></tr>
+<tr><td><span class="badge o">외출</span></td><td>외출</td><td>외출 중 (당일 귀교 예정)</td><td>없음 (직접 입력)</td></tr>
+<tr><td><span class="badge h">귀성</span></td><td>귀성</td><td>귀성 중 (미복귀)</td><td>토요귀성 체크된 학생, 주말 해당 블록에 자동 표시</td></tr>
+<tr><td><span class="badge x">기타</span></td><td>기타</td><td>그 외 (병원, 면담 등)</td><td>없음 (직접 입력)</td></tr>
+</table>
+<div class="box tip">귀성 학생이 복귀하면 <b>해당 블록에서 직접 참석으로 바꿔 주세요</b>. 복귀 블록(예: 일 야간)은 이미 자동으로 참석이 됩니다.</div>
+
+<hr>
+<p class="small">문서가 잘 안 보이면 브라우저 확대(Ctrl/⌘ +)를 이용하거나, Ctrl/⌘+P → "PDF로 저장"으로 인쇄해 두세요. 기능 추가나 화면 변경이 있으면 이 가이드도 함께 업데이트됩니다.</p>
+
+</div>
+</body>
+</html>
